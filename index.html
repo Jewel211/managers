@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- 声明当前文档是 HTML5 文档，告诉浏览器按 HTML5 标准解析这个网页。 -->
+<html lang="zh-CN">
+<!-- html 是整个网页的根标签。lang="zh-CN" 表示这个网页的语言是简体中文。 -->
+<head>
+  <!-- head 标签中通常放网页的配置信息，例如编码、标题、样式等。 -->
+
+  <meta charset="UTF-8">
+  <!-- meta charset="UTF-8" 表示网页使用 UTF-8 编码。 -->
+  <!-- UTF-8 是常用的字符编码，可以正确显示中文。 -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- viewport 是移动端显示设置。 -->
+  <!-- width=device-width 表示网页宽度跟随设备屏幕宽度。 -->
+  <!-- initial-scale=1.0 表示页面初始缩放比例为 1 倍。 -->
+
+  <title>当前时间显示</title>
+  <!-- title 标签表示网页标题，也就是浏览器标签页上显示的文字。 -->
+
+  <style>
+    /* style 标签用于编写 CSS 样式。 */
+    /* CSS 的作用是控制网页“长什么样”，比如颜色、大小、位置、间距等。 */
+
+    /* body 是页面主体选择器，表示给整个网页主体设置样式。 */
+    body {
+      /* margin 表示外边距。 */
+      /* 设置为 0，表示去掉浏览器默认自带的页面留白。 */
+      margin: 0;
+
+      /* min-height 表示最小高度。 */
+      /* 100vh 的意思是最小高度等于整个浏览器可视窗口高度。 */
+      /* vh 是视口高度单位，100vh 就是 100% 屏幕可视高度。 */
+      min-height: 100vh;
+
+      /* display 用来设置布局方式。 */
+      /* flex 表示把 body 变成弹性布局容器。 */
+      display: flex;
+
+      /* align-items 用于控制子元素在横向上的对齐方式。 */
+      /* 在当前 flex-direction 默认为 row 的情况下，交叉轴是纵向。 */
+      /* flex-start 表示元素从上方开始排列，不再完全垂直居中。 */
+      align-items: flex-start;
+
+      /* justify-content 用于控制子元素在主轴上的对齐方式。 */
+      /* 在当前 flex-direction 默认为 row 的情况下，主轴是横向。 */
+      /* center 表示让内容保持水平居中。 */
+      justify-content: center;
+
+      /* padding-top 表示页面顶部内边距。 */
+      /* 18vh 表示距离顶部留出大约 18% 视口高度的空间。 */
+      /* 这样内容会出现在页面中间偏上的位置。 */
+      padding-top: 18vh;
+
+      /* box-sizing: border-box 表示把内边距计算在元素总尺寸之内。 */
+      /* 这样设置 padding-top 后，不会把整体高度计算得不方便控制。 */
+      box-sizing: border-box;
+
+      /* background 用于设置背景。 */
+      /* linear-gradient 表示线性渐变背景。 */
+      /* 135deg 是渐变角度，后面两个颜色表示从一个颜色渐变到另一个颜色。 */
+      background: linear-gradient(135deg, #e8f5ff, #fef6e4);
+
+      /* font-family 用于设置文字字体。 */
+      /* 先尝试使用微软雅黑，如果没有，就退回到 sans-serif 无衬线字体。 */
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    /* .clock-card 是类选择器。 */
+    /* 前面的点 . 表示选择 class="clock-card" 的元素。 */
+    .clock-card {
+      /* padding 表示内边距，也就是内容和边框之间的距离。 */
+      /* 两个值写法表示：上下 32px，左右 40px。 */
+      padding: 32px 40px;
+
+      /* border-radius 表示圆角大小。 */
+      /* 20px 表示四个角都变成 20 像素的圆角。 */
+      border-radius: 20px;
+
+      /* background-color 表示背景颜色。 */
+      /* rgba 中前三个数字分别是红、绿、蓝，最后一个数字是透明度。 */
+      /* 0.92 表示接近不透明，但还有一点透明效果。 */
+      background-color: rgba(255, 255, 255, 0.92);
+
+      /* box-shadow 表示给元素添加阴影。 */
+      /* 四个主要值大致表示：水平偏移、垂直偏移、模糊程度、颜色。 */
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+
+      /* text-align 表示文字的水平对齐方式。 */
+      /* center 表示文字居中。 */
+      text-align: center;
+    }
+
+    /* h1 选择器表示给一级标题设置样式。 */
+    h1 {
+      /* margin 是外边距属性。 */
+      /* 三个值写法表示：上 0，左右 0，下 16px。 */
+      margin: 0 0 16px;
+
+      /* color 表示文字颜色。 */
+      color: #1f3c88;
+
+      /* font-size 表示字体大小。 */
+      font-size: 28px;
+    }
+
+    /* #time 是 id 选择器。 */
+    /* 前面的 # 表示选择 id="time" 的元素。 */
+    #time {
+      /* 去掉段落默认外边距。 */
+      margin: 0;
+
+      /* 设置时间文字颜色。 */
+      color: #222222;
+
+      /* 设置时间文字大小。 */
+      font-size: 40px;
+
+      /* font-weight 表示字体粗细。 */
+      /* 700 一般表示粗体。 */
+      font-weight: 700;
+
+      /* letter-spacing 表示字符间距。 */
+      /* 2px 表示每个字符之间多出 2 像素的间隔。 */
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- body 中放的是网页真正显示给用户看的内容。 -->
+
+  <main class="clock-card">
+    <!-- main 表示页面主要内容区域。 -->
+    <!-- class="clock-card" 表示这个元素会应用上面 .clock-card 的样式。 -->
+
+    <h1>当前时间</h1>
+    <!-- h1 是一级标题标签。 -->
+
+    <p id="time">正在加载时间...</p>
+    <!-- p 是段落标签。 -->
+    <!-- id="time" 方便 JavaScript 后面准确找到这个标签并修改它的文字内容。 -->
+  </main>
+
+  <script>
+    // script 标签中写的是 JavaScript 脚本。
+    // JavaScript 的作用是让网页“动起来”，实现交互和动态效果。
+
+    // 这一句定义了一个名字叫 updateTime 的函数。
+    // function 是“函数声明”关键字，用来创建一段可以重复执行的代码。
+    // updateTime 是函数名。
+    // 后面的 () 表示这个函数当前不接收参数。
+    // 大括号 { } 中包裹的是这个函数执行时要运行的代码块。
+    function updateTime() {
+      // const 表示定义一个常量。
+      // now 是变量名。
+      // new Date() 表示创建一个新的日期时间对象。
+      // Date 是 JavaScript 内置对象，用来处理日期和时间。
+      const now = new Date();
+
+      // 这一句把当前时间对象格式化成适合中文环境显示的时间字符串。
+      // toLocaleTimeString() 是日期对象的方法，作用是把时间转换为本地化字符串。
+      // "zh-CN" 表示按中国地区格式显示。
+      // { hour12: false } 是一个配置对象。
+      // hour12: false 表示使用 24 小时制，而不是上午/下午的 12 小时制。
+      const currentTime = now.toLocaleTimeString("zh-CN", { hour12: false });
+
+      // document 表示当前整个网页文档对象。
+      // getElementById() 是“通过 id 查找元素”的方法。
+      // "time" 对应的是上面 HTML 里的 id="time"。
+      const timeElement = document.getElementById("time");
+
+      // textContent 表示元素中的纯文本内容。
+      // 等号 = 是赋值运算符。
+      // 这一句的意思是：把 currentTime 的值显示到页面里的 time 元素中。
+      timeElement.textContent = currentTime;
+    }
+
+    // 这一句先立即执行一次 updateTime()。
+    // 这样页面一打开就能马上显示当前时间。
+    // 如果不先执行，就要等定时器第一次触发后才会更新。
+    updateTime();
+
+    // setInterval() 是定时器函数。
+    // 第一个参数是要重复执行的函数。
+    // 第二个参数是时间间隔，单位是毫秒。
+    // 1000 毫秒等于 1 秒，所以这里表示每 1 秒更新一次时间。
+    setInterval(updateTime, 1000);
+  </script>
+</body>
+</html>
